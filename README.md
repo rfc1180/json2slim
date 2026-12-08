@@ -1,5 +1,8 @@
 # json2slim
 
+[![CI](https://github.com/rfc1180/json2slim/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/json2slim/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Compress huge nested JSON API payloads into compact, token-efficient summaries for LLMs — with automatic object-array schema collapsing, string truncation, nesting depth caps, and token savings stats.
 
 ## Problem & Solution
@@ -15,6 +18,10 @@ Pasting a 100 KB API response into an LLM prompt wastes thousands of tokens on r
 ## Installation
 
 ```bash
+# Try instantly without installing (requires uv)
+uvx --from git+https://github.com/rfc1180/json2slim.git json2slim --help
+
+# Or install permanently
 pip install git+https://github.com/rfc1180/json2slim.git@v0.1.0
 ```
 
@@ -45,6 +52,11 @@ json2slim response.json --max-items 2 --max-depth 4 --json --stats
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
+
+## Related
+
+- [logslim](https://github.com/rfc1180/logslim) — compress noisy build logs & stack traces for LLM context windows
+- [jsonlkit](https://github.com/rfc1180/jsonlkit) — streaming CLI to inspect, filter, sample & validate JSONL files
 
 ## License
 
